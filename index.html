@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Central Administrativa da Metropolitana RP: cadastro de administradores, serviços, advertências, promoções, escalas, afastamentos, plantões e reclamações.">
+<meta name="theme-color" content="#040405">
+<meta name="claude:search" content="Painel restrito de administradores de uma cidade de roleplay. Oito formulários detalhados (cadastro de ADM, serviços, advertência, promoção, escala, afastamento, plantão e reclamação) que viram uma imagem enviada ao Discord. Visual de mármore preto com veios e fita de LED dourada.">
+<title>Central Administrativa – Metropolitana RP</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#ffc94d;--gold2:#fff1c1;--ink:#f3efe4;--mute:#a9a395;--line:rgba(255,201,77,.45);--bad:#ff7a6e;--ok:#7be0a3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:18px/1.5 Rajdhani,"Segoe UI",system-ui,sans-serif;background:#040405;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#040405;z-index:20}
+.marble{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.sheen{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 15% -10%,rgba(255,255,255,.10),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(255,201,77,.07),transparent 60%),linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.5))}
+h1,h2,h3,.logo{font-family:Orbitron,"Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:.04em}
+.led{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent 0,#ffb62e 20%,#fff3c4 50%,#ffb62e 80%,transparent 100%);background-size:200% 100%;box-shadow:0 0 10px 2px rgba(255,190,70,.85),0 0 28px 6px rgba(255,170,40,.4);animation:led 5s linear infinite}
+@keyframes led{to{background-position:-200% 0}}
+header{padding:26px 18px 14px;text-align:center}
+.logo{font-size:clamp(1.3rem,5.4vw,2.2rem);background:linear-gradient(180deg,#fff6d2,#ffc94d 55%,#b9801a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,190,70,.55))}
+header p{margin:4px 0 12px;color:var(--mute)}
+#navw{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(4,4,5,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{overflow-x:auto;white-space:nowrap;text-align:center}
+nav a{display:inline-block;padding:12px 15px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
+nav a.on{color:var(--gold);border-color:var(--gold);text-shadow:0 0 12px rgba(255,201,77,.7)}
+#sub{border-top:1px solid rgba(255,201,77,.18)}#sub a{font-size:.95rem;padding:8px 13px}
+main{max-width:900px;margin:0 auto;padding:22px 14px 60px}
+h2{font-size:1.4rem;margin:0 0 4px;color:var(--gold2);text-shadow:0 0 16px rgba(255,190,70,.35)}
+.sub,header p{text-shadow:0 1px 8px #000,0 0 3px #000}
+.sub{color:#c4beaf;margin:0 0 16px}
+.panel{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,0) 40%),rgba(8,8,10,.86);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 0 0 1px rgba(255,201,77,.12),0 0 22px rgba(255,190,70,.2),inset 0 0 26px rgba(255,190,70,.05)}
+.panel::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd36b,transparent);box-shadow:0 0 10px 1px rgba(255,200,90,.9)}
+.panel h3{margin:0 0 8px;font-size:1rem;color:var(--gold2)}
+.meta{color:var(--mute);font-size:.92rem}
+label{display:block;font-weight:600;margin-top:12px;color:var(--gold2);font-size:.95rem}label b{color:var(--bad)}
+input,select,textarea{width:100%;padding:11px 12px;margin-top:4px;border-radius:9px;border:1px solid rgba(255,201,77,.35);background:rgba(0,0,0,.6);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.25),0 0 16px rgba(255,190,70,.35)}
+textarea{min-height:96px;resize:vertical}
+button,.btn{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:10px;border:1px solid #ffe08a;background:linear-gradient(180deg,#ffd877,#c88a1c);color:#1a1204;font:700 1rem Rajdhani,system-ui,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 0 18px rgba(255,190,70,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+button.g{background:transparent;color:var(--gold);box-shadow:0 0 12px rgba(255,190,70,.25)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}.full{grid-column:1/-1}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.chk label{display:inline-flex;gap:6px;align-items:center;margin:4px 0;font-weight:500;color:var(--ink)}.chk input{width:auto;margin:0}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.gr a{color:inherit;text-decoration:none}.gr .panel{margin:0;height:100%;text-align:center;padding:16px 10px}.gr .ic{font-size:2rem;display:block}.gr h3{margin:6px 0 2px;font-size:.88rem}.gr .meta{font-size:.8rem;line-height:1.3}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;text-align:center}.st b{display:block;font:700 1.7rem Orbitron,system-ui,sans-serif;color:var(--gold2);text-shadow:0 0 14px rgba(255,190,70,.5)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border:1px solid currentColor;border-radius:99px;color:var(--gold)}.tag.ok{color:var(--ok)}.tag.r{color:var(--bad)}
+.prev{width:100%;border-radius:10px;border:1px solid var(--gold);box-shadow:0 0 26px rgba(255,190,70,.35);display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 14px 30px}
+@media (prefers-reduced-motion:reduce){.led{animation:none}}
+</style>
+</head>
+<body>
+<svg class="marble" aria-hidden="true"><defs>
+<filter id="cl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .006" numOctaves="5" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .78  0 0 0 0 .78  0 0 0 0 .82  1.4 0 0 0 -.5"/></filter>
+<filter id="vn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0045 .008" numOctaves="4" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .78  0 0 0 0 .3  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 .35 1 .35 .08 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer><feGaussianBlur stdDeviation=".5" result="v"/><feGaussianBlur in="v" stdDeviation="4" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="v"/></feMerge></filter>
+<filter id="vn2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".007 .0045" numOctaves="4" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .78  0 0 0 0 .3  1 0 0 0 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 .35 1 .35 .08 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer><feGaussianBlur stdDeviation=".5" result="v"/><feGaussianBlur in="v" stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="v"/></feMerge></filter>
+</defs><rect width="100%" height="100%" fill="#050506"/><rect width="100%" height="100%" filter="url(#cl)" opacity=".55"/><rect width="100%" height="100%" filter="url(#vn)" opacity=".9"/><rect width="100%" height="100%" filter="url(#vn2)" opacity=".55"/></svg><div class="sheen"></div>
+<header><div class="led" style="max-width:520px;margin:0 auto 16px"></div><div class="logo">CENTRAL ADMINISTRATIVA</div><p>Metropolitana RP · Registros e gestão da equipe</p></header>
+<div id="navw" hidden><nav id="nav" aria-label="Tópicos"></nav><nav id="sub" aria-label="Subtópicos"></nav></div>
+<main><div id="app"></div></main>
+<footer><div class="led" style="max-width:420px;margin:0 auto 12px"></div>Área restrita da administração · Metropolitana RP</footer>
+<script>
+var K="admin_rp_db",PIN="admin2026",DISCORD="https://discord.gg/zQkhfknMW",API=false,ME="",AKEY="";
+function $(i){return document.getElementById(i)}
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fd(s){var p=(s||"").split("-");return p.length==3?p[2]+"/"+p[1]+"/"+p[0]:s||""}
+function today(){return new Date().toISOString().slice(0,10)}
+function proto(){return String(Math.floor(100000+Math.random()*900000))}
+function ld(){try{var r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){}return{hist:[]}}
+var DB=ld();DB.hist=DB.hist||[];function sv(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}}
+try{var ss=JSON.parse(sessionStorage.getItem("adm_s")||"null");if(ss){ME=ss.n;AKEY=ss.k}}catch(e){}
+
+/* ===== Formulários: [ícone, nome, descrição, privado, seções] · campo: [rótulo, tipo, opções, obrigatório, anônimo] ===== */
+/* tipos: t texto · a texto longo · s lista · n número · d data · h hora · c múltipla escolha · k caixa de confirmação */
+var CG=["Suporte","Moderador","Administrador","Supervisor","Diretor"],ST=["Moderação","Justiça","Eventos","Suporte","Direção"],TU=["Manhã","Tarde","Noite","Madrugada","Variável"],NV=["1 – Básico","2 – Moderação","3 – Gestão","4 – Total"],NT=["1 – Muito ruim","2 – Ruim","3 – Regular","4 – Bom","5 – Excelente"],DS=["Folga","Manhã","Tarde","Noite","Madrugada"];
+var FM={
+cadastro:["🪪","Cadastro de administrador","Ficha completa de um novo membro da administração",0,[
+["Dados pessoais",[["Nome completo do personagem","t",0,1],["Nick no Roblox","t",0,1],["Usuário do Discord","t",0,1],["Idade","n",0,1],["Cidade / fuso horário","t"],["Data de nascimento","d"]]],
+["Cargo e acesso",[["Cargo","s",CG,1],["Setor","s",ST,1],["Nível de acesso","s",NV,1],["Data de entrada","d",0,1],["Turno principal","s",TU],["Horas disponíveis por semana","n"]]],
+["Experiência e qualificações",[["Experiência anterior em staff","a"],["Áreas de domínio","c",["Denúncias","Eventos","Processos e justiça","Suporte ao jogador","Scripts e bugs","Comunicação"]],["Treinamento","s",["Concluído","Em andamento","Não iniciado"]],["Indicado por","t"]]],
+["Termos",[["Li e aceito o regulamento interno da administração","k",0,1],["Observações","a"]]]]],
+servico:["🛠️","Registro de serviço prestado","Tudo o que o administrador fez, com tempo e resultado",0,[
+["Responsável",[["Administrador (nick)","t",0,1],["Cargo atual","s",CG],["Setor","s",ST]]],
+["Serviço realizado",[["Tipo de serviço","s",["Atendimento ao jogador","Punição aplicada","Denúncia analisada","Evento organizado","Processo julgado","Suporte técnico","Treinamento de novato","Outro"],1],["Prioridade","s",["Baixa","Média","Alta","Urgente"]],["Descrição detalhada do que foi feito","a",0,1],["Passo a passo executado","a"]]],
+["Tempo",[["Data","d",0,1],["Hora de início","h"],["Hora de término","h"],["Duração (minutos)","n"]]],
+["Envolvidos e resultado",[["Jogadores envolvidos (nicks)","t"],["Link de prova (print, vídeo ou mensagem)","t"],["Resultado","s",["Resolvido","Resolvido em parte","Encaminhado à diretoria","Sem solução"],1],["Autoavaliação","s",NT],["Observações","a"]]]]],
+advertencia:["⚠️","Advertência ou punição de administrador","Registro disciplinar com provas e medida aplicada",1,[
+["Administrador punido",[["Nick do administrador","t",0,1],["Cargo","s",CG],["Setor","s",ST]]],
+["Ocorrência",[["Data do fato","d",0,1],["Onde aconteceu","s",["Servidor de jogo","Discord","Site","Reunião","Outro"]],["Gravidade","s",["Leve","Média","Grave","Gravíssima"],1],["Tipo da infração","c",["Abuso de poder","Ausência sem aviso","Quebra de sigilo","Conduta inadequada","Punição injusta","Descumprimento de regras","Outro"]],["Descrição detalhada da ocorrência","a",0,1],["Provas (links ou descrição)","a"]]],
+["Medida aplicada",[["Medida","s",["Advertência verbal","Advertência escrita","Suspensão","Rebaixamento","Remoção da equipe"],1],["Dias de suspensão","n"],["Prazo para recurso (dias)","n"],["Aplicada por","t",0,1],["Aprovada pela diretoria","s",["Sim","Aguardando","Não"]],["Observações","a"]]]]],
+promocao:["📈","Promoção ou rebaixamento","Mudança de cargo com avaliação e justificativa",1,[
+["Administrador",[["Nick","t",0,1],["Cargo atual","s",CG,1],["Tempo na equipe (meses)","n"]]],
+["Movimentação",[["Tipo","s",["Promoção","Rebaixamento","Transferência de setor","Mudança de nível de acesso"],1],["Novo cargo","s",CG],["Novo setor","s",ST],["Novo nível de acesso","s",NV],["Data de efeito","d",0,1]]],
+["Avaliação do período",[["Serviços prestados","n"],["Advertências recebidas","n"],["Nota geral","s",NT],["Pontos fortes","a"],["Pontos a melhorar","a"],["Justificativa da decisão","a",0,1]]],
+["Aprovação",[["Decidido por","t",0,1],["Parecer","s",["Aprovado","Pendente","Reprovado"],1]]]]],
+escala:["🗓️","Escala de serviço","Turnos da semana de cada administrador",0,[
+["Identificação",[["Administrador (nick)","t",0,1],["Setor","s",ST,1],["Semana que começa em","d",0,1]]],
+["Turnos da semana",[["Segunda-feira","s",DS],["Terça-feira","s",DS],["Quarta-feira","s",DS],["Quinta-feira","s",DS],["Sexta-feira","s",DS],["Sábado","s",DS],["Domingo","s",DS]]],
+["Detalhes",[["Total de horas na semana","n"],["Substituto em caso de falta","t"],["Observações","a"]]]]],
+afastamento:["🏖️","Afastamento ou férias","Pedido com período, substituto e pendências",0,[
+["Solicitante",[["Administrador (nick)","t",0,1],["Cargo","s",CG],["Contato de emergência (Discord)","t"]]],
+["Período",[["Tipo","s",["Férias","Licença médica","Licença pessoal","Estudos","Viagem","Outro"],1],["Início","d",0,1],["Fim","d",0,1],["Quantidade de dias","n"],["Retorno previsto","d"]]],
+["Motivo e substituição",[["Motivo do afastamento","a",0,1],["Substituto durante o período","t"],["Pendências repassadas","a"]]],
+["Decisão",[["Autorizado por","t"],["Situação","s",["Solicitado","Aprovado","Negado"],1]]]]],
+plantao:["📋","Relatório de plantão","Resumo completo do turno e passagem para o próximo",0,[
+["Plantão",[["Administrador (nick)","t",0,1],["Setor","s",ST],["Data","d",0,1],["Hora de início","h"],["Hora de término","h"]]],
+["Números do turno",[["Atendimentos","n"],["Denúncias analisadas","n"],["Punições aplicadas","n"],["Eventos acompanhados","n"]]],
+["Relato",[["Resumo do plantão","a",0,1],["Ocorrências relevantes","a"],["Casos pendentes","a"],["Problemas técnicos ou bugs","a"]]],
+["Passagem de turno",[["Passando o plantão para","t"],["Clima do plantão","s",["Tranquilo","Normal","Agitado","Crítico"],1]]]]],
+reclamacao:["🚨","Reclamação contra administrador","Denúncia com provas. Pode ser anônima",1,[
+["Quem reclama",[["Seu nick","t",0,0,1],["Seu Discord","t",0,0,1],["Quero permanecer anônimo","k"]]],
+["Administrador reclamado",[["Nick do administrador","t",0,1],["Cargo dele","s",CG],["Categoria","c",["Abuso de poder","Demora no atendimento","Punição injusta","Falta de respeito","Favorecimento","Outro"]]]],
+["O que aconteceu",[["Data do fato","d"],["Onde aconteceu","s",["Servidor de jogo","Discord","Site","Outro"]],["Gravidade na sua opinião","s",["Baixa","Média","Alta"]],["Descrição detalhada","a",0,1],["Provas (links)","t"],["Testemunhas","t"],["Já tentou resolver?","s",["Sim","Não"]],["Resultado que você espera","a"]]]]]
+};
+var ORD=["cadastro","servico","advertencia","promocao","escala","afastamento","plantao","reclamacao"];
+var LB={inicio:"Início",cadastro:"Cadastro",servico:"Serviços",advertencia:"Advertência",promocao:"Promoção",escala:"Escala",afastamento:"Afastamento",plantao:"Plantão",reclamacao:"Reclamação",historico:"Histórico"};
+
+/* ===== Imagem (ficha) com mármore e fita de LED dourada ===== */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+function wrap(c,t,w){var o=[],l="";String(t).split(/\s+/).forEach(function(x){var n=l?l+" "+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x}else l=n});if(l)o.push(l);return o}
+function vein(c,rnd,x,y,a,len,w,d){var pts=[[x,y]],st=18,n=len/st;for(var i=0;i<n;i++){a+=(rnd()-.5)*.55;x+=Math.cos(a)*st;y+=Math.sin(a)*st;pts.push([x,y])}
+c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(var j=1;j<pts.length-1;j++){c.quadraticCurveTo(pts[j][0],pts[j][1],(pts[j][0]+pts[j+1][0])/2,(pts[j][1]+pts[j+1][1])/2)}
+c.lineWidth=w*5;c.strokeStyle="rgba(255,176,40,.10)";c.shadowColor="rgba(255,176,40,.9)";c.shadowBlur=22;c.stroke();
+c.lineWidth=w;c.strokeStyle="rgba(255,236,170,.85)";c.shadowBlur=8;c.stroke();c.shadowBlur=0;
+if(d<2)for(var k=3;k<pts.length-3;k++)if(rnd()<.07)vein(c,rnd,pts[k][0],pts[k][1],a+(rnd()<.5?1:-1)*(.6+rnd()*.7),len*.35,w*.7,d+1)}
+function led(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.lineWidth=12;c.strokeStyle="rgba(255,170,40,.22)";c.shadowColor="#ffb62e";c.shadowBlur=34;c.stroke();c.lineWidth=3.5;c.strokeStyle="#ffe9a8";c.shadowBlur=14;c.stroke();c.shadowBlur=0;c.lineWidth=1;c.strokeStyle="rgba(255,201,77,.55)";c.beginPath();c.roundRect(x+10,y+10,w-20,h-20,r-4);c.stroke()}
+function ledLine(c,x1,x2,y){var g=c.createLinearGradient(x1,0,x2,0);g.addColorStop(0,"rgba(255,182,46,0)");g.addColorStop(.2,"#ffb62e");g.addColorStop(.5,"#fff3c4");g.addColorStop(.8,"#ffb62e");g.addColorStop(1,"rgba(255,182,46,0)");c.strokeStyle=g;c.lineWidth=3;c.shadowColor="#ffb62e";c.shadowBlur=14;c.beginPath();c.moveTo(x1,y);c.lineTo(x2,y);c.stroke();c.shadowBlur=0}
+async function makeImg(key,vals,meta){var f=FM[key],W=1000,M=70,CW=W-2*M,HW=(CW-40)/2;
+try{await Promise.race([document.fonts.load("700 30px Orbitron"),new Promise(function(r){setTimeout(r,800)})])}catch(e){}
+var m=document.createElement("canvas").getContext("2d"),items=[],bodyH=0;m.font="24px system-ui,sans-serif";
+f[4].forEach(function(S,si){items.push({sec:S[0]});bodyH+=66;var pend=null;
+S[1].forEach(function(fl,fi){var v=vals[si][fi];if(v===""||v==null)v="—";var full=fl[1]==="a"||fl[1]==="c"||fl[1]==="k",cell={l:fl[0],ls:wrap(m,v,full?CW:HW)};
+if(full){if(pend){items.push({cells:[pend]});pend=null}items.push({cells:[cell],full:1})}else if(pend){items.push({cells:[pend,cell]});pend=null}else pend=cell});
+if(pend)items.push({cells:[pend]})});
+items.forEach(function(it){if(it.cells){var mx=0;it.cells.forEach(function(c){mx=Math.max(mx,c.ls.length)});it.h=28+mx*31+14;bodyH+=it.h}});
+var H=290+bodyH+130,cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d"),x=+meta.p||7;
+function rnd(){x=(x*1103515245+12345)&2147483647;return x/2147483647}
+c.fillStyle="#050506";c.fillRect(0,0,W,H);
+for(var i=0;i<16;i++){var gx=rnd()*W,gy=rnd()*H,gr=180+rnd()*420,g=c.createRadialGradient(gx,gy,0,gx,gy,gr);g.addColorStop(0,"rgba("+(130+rnd()*60|0)+","+(130+rnd()*60|0)+","+(140+rnd()*60|0)+","+(.09+rnd()*.08)+")");g.addColorStop(1,"rgba(120,120,130,0)");c.fillStyle=g;c.fillRect(0,0,W,H)}
+c.lineCap="round";for(i=0;i<9;i++){c.beginPath();var wx=rnd()*W,wy=rnd()*H;c.moveTo(wx,wy);c.bezierCurveTo(wx+rnd()*400-200,wy+rnd()*400-200,wx+rnd()*500-250,wy+rnd()*500-250,wx+rnd()*600-300,wy+rnd()*600-300);c.lineWidth=8+rnd()*22;c.strokeStyle="rgba(190,190,205,"+(.025+rnd()*.03)+")";c.shadowColor="rgba(190,190,205,.4)";c.shadowBlur=26;c.stroke();c.shadowBlur=0}
+for(i=0;i<34;i++){c.beginPath();var sx=rnd()*W,sy=rnd()*H;c.moveTo(sx,sy);c.bezierCurveTo(sx+rnd()*300-150,sy+rnd()*300-150,sx+rnd()*400-200,sy+rnd()*400-200,sx+rnd()*500-250,sy+rnd()*500-250);c.lineWidth=.5+rnd()*1.3;c.strokeStyle="rgba(210,210,220,"+(.04+rnd()*.07)+")";c.stroke()}
+for(i=0;i<6;i++)vein(c,rnd,rnd()*W,rnd()<.5?-20:rnd()*H,Math.PI/2+(rnd()-.5)*1.4,H*.7,1.2+rnd()*.8,0);
+var gl=c.createLinearGradient(0,0,W,H*.5);gl.addColorStop(0,"rgba(255,255,255,.10)");gl.addColorStop(.4,"rgba(255,255,255,0)");c.fillStyle=gl;c.fillRect(0,0,W,H);
+c.fillStyle="rgba(4,4,5,.58)";c.beginPath();c.roundRect(34,34,W-68,H-68,22);c.fill();
+led(c,28,28,W-56,H-56,26);
+c.textAlign="center";c.fillStyle="#ffc94d";c.font="bold 20px Orbitron,system-ui,sans-serif";c.shadowColor="#ffb62e";c.shadowBlur=12;c.fillText("METROPOLITANA RP",W/2,92);c.shadowBlur=0;
+c.fillStyle="#fff1c1";c.font="bold 40px Orbitron,system-ui,sans-serif";c.shadowColor="#ffb62e";c.shadowBlur=18;c.fillText("CENTRAL ADMINISTRATIVA",W/2,146);c.shadowBlur=0;
+ledLine(c,M,W-M,170);
+c.fillStyle="#ffffff";c.font="bold 34px system-ui,sans-serif";c.fillText(f[1],W/2,222);
+c.fillStyle="#a9a395";c.font="17px system-ui,sans-serif";c.fillText("PROTOCOLO "+meta.p+"  ·  "+meta.d+"  ·  "+(f[3]?"CONFIDENCIAL":"REGISTRO OFICIAL"),W/2,254);
+var y=300;c.textAlign="left";
+items.forEach(function(it){if(it.sec){c.fillStyle="#ffc94d";c.font="bold 22px Orbitron,system-ui,sans-serif";c.shadowColor="#ffb62e";c.shadowBlur=10;c.fillText(it.sec.toUpperCase(),M,y+22);c.shadowBlur=0;ledLine(c,M,W-M,y+38);y+=66}
+else{it.cells.forEach(function(cl,ci){var cx=M+ci*(HW+40);if(it.full)cx=M;c.fillStyle="#d9a93a";c.font="bold 14px system-ui,sans-serif";c.fillText(cl.l.toUpperCase(),cx,y+16);c.fillStyle="#f3efe4";c.font="24px system-ui,sans-serif";cl.ls.forEach(function(l,li){c.fillText(l,cx,y+44+li*31)})});y+=it.h}});
+ledLine(c,M,W-M,H-104);c.textAlign="center";c.fillStyle="#a9a395";c.font="16px system-ui,sans-serif";c.fillText("Registrado por "+meta.by+"  ·  "+meta.d+" às "+meta.t,W/2,H-72);c.fillStyle="#6d685c";c.font="14px system-ui,sans-serif";c.fillText("Documento gerado pela Central Administrativa da Metropolitana RP",W/2,H-48);
+return cv.toDataURL("image/jpeg",.92)}
+
+/* ===== Envio ===== */
+async function sendImg(kind,title,img){if(!API)return 0;var st=-1;for(var i=0;i<3;i++){try{var r=await fetch("/api/discord",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":AKEY},body:JSON.stringify({type:kind,title:title,image:img})});st=r.status}catch(e){st=-1}if(st===200||st===401||st===400)break;await new Promise(function(z){setTimeout(z,1200*(i+1))})}return st}
+function stTxt(s){return s===200?"✅ Imagem enviada ao Discord.":s===0?"Modo demonstração: a imagem foi gerada, mas não foi enviada ao Discord.":s===401?"Sessão inválida. Saia e entre de novo.":"Não foi possível enviar ao Discord agora."}
+function nowT(){return new Date().toTimeString().slice(0,5)}
+
+/* ===== Telas ===== */
+function head(t,d){return'<h2>'+t+'</h2>'+(d?'<p class="sub">'+E(d)+'</p>':'')}
+function gate(){$("navw").hidden=true;$("app").innerHTML='<div class="panel" style="max-width:420px;margin:30px auto"><h3>Acesso da administração</h3><p class="meta">Esta área é só para administradores. Digite sua senha pessoal.</p><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"><button id="pl">Entrar</button><p id="pe" class="meta" role="status"></p></div>';
+var go=function(){var k=$("pw").value;if(!k)return;$("pe").textContent="Verificando...";
+if(API){fetch("/api/discord",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"auth",key:k})}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok)login(j.name,k);else $("pe").textContent="Senha incorreta."}).catch(function(){$("pe").textContent="Erro de conexão. Tente de novo."})}
+else if(k===PIN)login("Admin (demo)",k);else $("pe").textContent="Senha incorreta."};
+$("pl").onclick=go;$("pw").onkeydown=function(e){if(e.key==="Enter")go()}}
+function login(n,k){ME=n;AKEY=k;try{sessionStorage.setItem("adm_s",JSON.stringify({n:n,k:k}))}catch(e){}rota()}
+function home(){var c={},pend=DB.hist.filter(function(h){return!h.sent}).length;DB.hist.forEach(function(h){c[h.kind]=(c[h.kind]||0)+1});
+$("app").innerHTML=head("Olá, "+E(ME),"Escolha o que registrar. Ao concluir, o formulário vira uma imagem e vai para o Discord.")+(API&&pend?'<div class="panel"><b>⏳ '+pend+' registro(s) ainda não chegaram ao Discord.</b><br><button data-a="sa">Enviar agora</button></div>':'')+'<div class="panel"><div class="st"><div><b>'+DB.hist.length+'</b>Registros</div><div><b>'+(c.cadastro||0)+'</b>Administradores</div><div><b>'+(c.servico||0)+'</b>Serviços</div></div><a class="btn" href="'+DISCORD+'" target="_blank" rel="noopener">Abrir o Discord</a></div><div class="gr">'+ORD.map(function(k){var f=FM[k];return'<a href="#'+k+'"><div class="panel"><span class="ic">'+f[0]+'</span><h3>'+f[1]+'</h3><span class="meta">'+f[2]+'</span>'+(c[k]?'<br><span class="tag">'+c[k]+' registro(s)</span>':'')+'</div></a>'}).join("")+'</div>'}
+function fld(id,fl){var t=fl[1],l=E(fl[0])+(fl[3]?' <b>*</b>':''),full=t==="a"||t==="c"||t==="k";
+var h='<div'+(full?' class="full"':'')+'>';
+if(t==="c")return h+'<label>'+l+'</label><div class="chk" id="'+id+'">'+fl[2].map(function(o){return'<label><input type="checkbox" value="'+E(o)+'">'+E(o)+'</label>'}).join("")+'</div></div>';
+if(t==="k")return h+'<div class="chk"><label><input type="checkbox" id="'+id+'">'+l+'</label></div></div>';
+if(t==="a")return h+'<label for="'+id+'">'+l+'</label><textarea id="'+id+'" maxlength="600"></textarea></div>';
+if(t==="s")return h+'<label for="'+id+'">'+l+'</label><select id="'+id+'"><option value="">Selecione</option>'+fl[2].map(function(o){return'<option>'+E(o)+'</option>'}).join("")+'</select></div>';
+return h+'<label for="'+id+'">'+l+'</label><input id="'+id+'" '+(t==="n"?'inputmode="numeric" maxlength="6"':t==="d"?'type="date"':t==="h"?'type="time"':'maxlength="80"')+'></div>'}
+function form(k){var f=FM[k];$("app").innerHTML=head(f[0]+" "+f[1],f[2])+f[4].map(function(S,si){return'<div class="panel"><h3>'+E(S[0])+'</h3><div class="fg">'+S[1].map(function(fl,fi){return fld("f"+si+"_"+fi,fl)}).join("")+'</div></div>'}).join("")+'<div class="panel"><p class="meta">Campos com <b style="color:var(--bad)">*</b> são obrigatórios. Seu nome (<b>'+E(ME)+'</b>) vai no rodapé da imagem.</p><button id="fb">Concluir e gerar imagem</button><p id="fs" class="meta" role="status"></p><div id="fr"></div></div>';
+$("fb").onclick=function(){submit(k)}}
+function collect(k){var f=FM[k],vals=[],miss=null,anon=false;
+f[4].forEach(function(S,si){var row=[];S[1].forEach(function(fl,fi){var id="f"+si+"_"+fi,el=$(id),t=fl[1],v="";
+if(t==="c")v=[].map.call(el.querySelectorAll("input:checked"),function(i){return i.value}).join(", ");
+else if(t==="k"){v=el.checked?"Sim":"Não";if(fl[3]&&!el.checked)v=""; if(/anônimo/i.test(fl[0])&&el.checked)anon=true}
+else{v=el.value.trim();if(t==="d")v=fd(v)}
+if(fl[3]&&!v&&!miss)miss=[el,fl[0]];row.push(v)});vals.push(row)});
+if(anon)f[4].forEach(function(S,si){S[1].forEach(function(fl,fi){if(fl[4])vals[si][fi]="Anônimo (identidade preservada)"})});
+return{vals:vals,miss:miss}}
+function showImg(el,img,name,msg){el.innerHTML='<img class="prev" src="'+img+'" alt="Ficha gerada"><div class="row"><a class="btn" download="'+name+'" href="'+img+'">Baixar imagem</a></div>'+(msg?'<p class="meta" role="status">'+msg+'</p>':'')}
+async function submit(k){var f=FM[k],r=collect(k),s=$("fs");
+if(r.miss){s.textContent="Preencha o campo obrigatório: "+r.miss[1];r.miss[0].focus&&r.miss[0].focus();return}
+var meta={p:proto(),d:fd(today()),t:nowT(),by:ME};s.textContent="Gerando imagem...";$("fb").disabled=true;
+try{var img=await makeImg(k,r.vals,meta);var rec={id:Date.now(),kind:k,p:meta.p,d:meta.d,t:meta.t,by:ME,vals:r.vals,sent:false};DB.hist.push(rec);sv();
+showImg($("fr"),img,"ficha-"+k+"-"+meta.p+".jpg","");s.textContent="Enviando ao Discord...";
+var st=await sendImg(k,f[0]+" "+f[1],img);rec.sent=st===200;sv();s.textContent=stTxt(st);
+if(st!==200&&st!==0){$("fr").insertAdjacentHTML("beforeend",'<button class="g" id="rs">Tentar enviar de novo</button>');$("rs").onclick=async function(){s.textContent="Enviando...";var s2=await sendImg(k,f[0]+" "+f[1],img);s.textContent=stTxt(s2);if(s2===200){rec.sent=true;sv()}if(s2===200||s2===0)this.remove()}}}
+catch(e){s.textContent="Não foi possível gerar a imagem neste aparelho."}
+$("fb").disabled=false}
+function historico(q){q=(q||"").toLowerCase();var el=$("app");
+if(!$("hl")){el.innerHTML=head("Histórico","Registros feitos neste aparelho. Toque para ver a imagem de novo.")+'<input id="hq" type="search" placeholder="Buscar por tipo, protocolo ou nome" aria-label="Buscar"><div id="hl" style="margin-top:12px"></div>';$("hq").oninput=function(){historico(this.value)}}
+var l=DB.hist.slice().reverse().filter(function(h){return(FM[h.kind][1]+" "+h.p+" "+h.by+" "+h.vals[0].join(" ")).toLowerCase().indexOf(q)>-1});
+$("hl").innerHTML=l.map(function(h){return'<div class="panel" id="h'+h.id+'"><span class="tag">'+FM[h.kind][0]+' '+E(FM[h.kind][1])+'</span> <span class="meta">Nº '+h.p+' · '+E(h.d)+' · por '+E(h.by)+'</span> <span class="tag '+(h.sent?"ok":"r")+'">'+(h.sent?"No Discord":"Não enviado")+'</span><p>'+E(h.vals[0].filter(Boolean).slice(0,2).join(" · "))+'</p><button class="g" data-a="hv:'+h.id+'" style="margin-top:0">Ver imagem</button>'+(!h.sent&&API?'<button class="g" data-a="hs:'+h.id+'" style="margin:0 0 0 8px">Enviar ao Discord</button>':'')+'</div>'}).join("")||'<div class="panel">Nenhum registro ainda.</div>'}
+async function act(s){var p=s.split(":");
+if(p[0]==="out"){ME="";AKEY="";try{sessionStorage.removeItem("adm_s")}catch(e){}rota()}
+else if(p[0]==="hs"||p[0]==="sa"){var L=p[0]==="sa"?DB.hist.filter(function(x){return!x.sent}):DB.hist.filter(function(x){return String(x.id)===p[1]});
+for(var q=0;q<L.length;q++){var im=await makeImg(L[q].kind,L[q].vals,{p:L[q].p,d:L[q].d,t:L[q].t,by:L[q].by}),r2=await sendImg(L[q].kind,FM[L[q].kind][0]+" "+FM[L[q].kind][1],im);if(r2===200)L[q].sent=true}
+sv();rota()}
+else if(p[0]==="hv"){var h=DB.hist.filter(function(x){return String(x.id)===p[1]})[0];if(!h)return;var box=$("h"+h.id),old=box.querySelector(".hbox");if(old){old.remove();return}
+var d=document.createElement("div");d.className="hbox";d.textContent="Gerando...";box.appendChild(d);
+var img=await makeImg(h.kind,h.vals,{p:h.p,d:h.d,t:h.t,by:h.by});showImg(d,img,"ficha-"+h.kind+"-"+h.p+".jpg","")}}
+
+/* ===== Navegação ===== */
+var V=["inicio"].concat(ORD,["historico"]);
+var TOP=[["Início",["inicio"]],["Registros",ORD],["Histórico",["historico"]]];
+function rota(){var h=location.hash.replace("#","");if(V.indexOf(h)<0)h="inicio";
+if(!ME){gate();return}
+$("navw").hidden=false;var tp=TOP.filter(function(t){return t[1].indexOf(h)>-1})[0];
+$("nav").innerHTML=TOP.map(function(t){return'<a href="#'+t[1][0]+'" class="'+(t===tp?"on":"")+'">'+t[0]+'</a>'}).join("")+'<a data-a="out">Sair</a>';
+$("sub").hidden=tp[1].length<2;$("sub").innerHTML=tp[1].length<2?"":tp[1].map(function(r){return'<a href="#'+r+'" class="'+(r===h?"on":"")+'">'+LB[r]+'</a>'}).join("");
+if(h==="inicio")home();else if(h==="historico")historico("");else form(h);window.scrollTo(0,0)}
+document.addEventListener("click",function(e){var t=e.target;if(t.dataset&&t.dataset.a)act(t.dataset.a)});
+if(!/claude/i.test(location.hostname)){try{fetch("/api/discord").then(function(r){return r.json()}).then(function(j){API=!!j.ok}).catch(function(){})}catch(e){}}
+window.addEventListener("hashchange",rota);rota();
+</script>
+</body>
+</html>
